@@ -1,0 +1,57 @@
+# --- Dependencies ---
+node_modules/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# --- Build output ---
+dist/
+build/
+.next/
+out/
+target/
+*.tsbuildinfo
+
+# --- Environment & secrets ---
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+credentials.json
+
+# --- Databases & runtime state ---
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Caches ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# --- Editor / OS ---
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Claude Code local state ---
+.claude/
+
+# --- Training corpus & trained weights (large binaries) ---
+data/corpus.txt
+data/ids.npy
+data/chat_log.txt
+models/*.npz

@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ARISE: Build corpus",
+      "type": "shell",
+      "command": "python data/make_corpus.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ARISE: Train (new brain)",
+      "type": "shell",
+      "command": "python -m arise.train --steps 1500 --dim 192 --layers 4 --heads 4 --block 96 --batch 24 --minutes 30",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "ARISE: Train (resume)",
+      "type": "shell",
+      "command": "python -m arise.train --resume --minutes 30",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "ARISE: Web UI",
+      "type": "shell",
+      "command": "python -m arise.ui",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "ARISE: Run tests",
+      "type": "shell",
+      "command": "python tests/test_core.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "ARISE: Install numpy",
+      "type": "shell",
+      "command": "python -m pip install -r requirements.txt",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

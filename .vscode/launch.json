@@ -1,0 +1,68 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ARISE: Chat (terminal)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "arise",
+      "cwd": "${workspaceFolder}",
+      "python": "C:\\Users\\srira\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "ARISE: Web UI",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "arise.ui",
+      "cwd": "${workspaceFolder}",
+      "python": "C:\\Users\\srira\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "ARISE: Train (new brain)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "arise.train",
+      "args": ["--steps", "1500", "--dim", "192", "--layers", "4",
+               "--heads", "4", "--block", "96", "--batch", "24", "--minutes", "30"],
+      "cwd": "${workspaceFolder}",
+      "python": "C:\\Users\\srira\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "ARISE: Train (resume / keep growing)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "arise.train",
+      "args": ["--resume", "--minutes", "30"],
+      "cwd": "${workspaceFolder}",
+      "python": "C:\\Users\\srira\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "ARISE: Build corpus",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/data/make_corpus.py",
+      "cwd": "${workspaceFolder}",
+      "python": "C:\\Users\\srira\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "ARISE: Run tests",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/tests/test_core.py",
+      "cwd": "${workspaceFolder}",
+      "python": "C:\\Users\\srira\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}
